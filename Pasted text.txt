@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bob Wise Builder</title>
+  <meta name="description" content="35+ year carpenter project review service. Send your project photos and get honest advice before you overspend." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-light: #e2e8f0;
+      --accent: #f59e0b;
+      --accent-dark: #b45309;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #166534;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--bg), var(--bg-soft));
+      color: var(--text-light);
+      padding: 64px 20px 56px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 16px;
+      max-width: 760px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 720px;
+      margin: 0 0 18px;
+      color: #cbd5e1;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .btn-primary:hover { background: #fbbf24; }
+
+    .btn-secondary {
+      border: 2px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .section {
+      padding: 56px 20px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin: 0 0 12px;
+    }
+
+    .section-copy {
+      max-width: 760px;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .list {
+      padding-left: 18px;
+      margin: 14px 0 0;
+    }
+
+    .price {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      background: #fef3c7;
+      color: var(--accent-dark);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      counter-reset: step;
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 18px 18px 64px;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .quote {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 20px;
+      padding: 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      background: var(--bg);
+      color: #cbd5e1;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #fbbf24;
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 48px; }
+      .section { padding: 42px 20px; }
+      .card, .step { padding: 20px; }
+      .step { padding-left: 20px; }
+      .step::before { position: static; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="brand">
+        <div class="logo">BW</div>
+        Bob Wise Builder
+      </div>
+      <h1>If something in your house doesn’t look right… don’t guess.</h1>
+      <p>I’ve been a carpenter for 35+ years. I help homeowners spot bad quotes, hidden problems, and expensive mistakes before they spend thousands.</p>
+      <p>Send your photos and project details. I’ll tell you what’s wrong, what it should cost, and what to watch out for.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://cash.app/$saylorfred">Pay Now</a>
+        <a class="btn btn-secondary" href="#how-it-works">How It Works</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Why homeowners come to me</h2>
+        <p class="section-copy">Most people don’t know when a contractor is overcharging, skipping steps, or hiding bigger issues behind clean-looking work. That can cost thousands.</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Honest project review</h3>
+            <p>I look at your photos and explain what may actually be going on in plain English.</p>
+          </div>
+          <div class="card">
+            <h3>Cost reality check</h3>
+            <p>I help you understand what the repair or project should reasonably cost.</p>
+          </div>
+          <div class="card">
+            <h3>Red flags to watch</h3>
+            <p>I point out warning signs so you can avoid bad hires and costly mistakes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" style="background:#eef2ff;">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-copy">Simple, fast, and built for homeowners who want clear answers before paying a contractor.</p>
+        <div class="steps">
+          <div class="step"><strong>Pay for your review</strong><br />Use the payment button to lock in your spot.</div>
+          <div class="step"><strong>Send your photos and details</strong><br />Share what’s going on, what quote you got, and any concerns you have.</div>
+          <div class="step"><strong>Get your breakdown</strong><br />I’ll tell you what looks wrong, what it should cost, and what questions to ask next.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid grid-2">
+        <div class="card">
+          <span class="badge">Most Popular</span>
+          <h3>Photo Project Review</h3>
+          <div class="price">$25–$50</div>
+          <p>Best for leaks, damage, remodel questions, repair concerns, or contractor quote review.</p>
+          <ul class="list">
+            <li>Photo review</li>
+            <li>Plain-English explanation</li>
+            <li>Cost guidance</li>
+            <li>Red flags to watch for</li>
+          </ul>
+          <p><a class="btn btn-primary" href="https://cash.app/$saylorfred">Start My Review</a></p>
+        </div>
+
+        <div>
+          <h2 class="section-title">What you can send</h2>
+          <p class="section-copy">The more clear your details are, the better the review.</p>
+          <div class="card">
+            <ul class="list">
+              <li>Photos of the problem area</li>
+              <li>Contractor quote or estimate</li>
+              <li>Short description of what happened</li>
+              <li>Your biggest concern</li>
+            </ul>
+          </div>
+          <div class="quote" style="margin-top:20px;">Before you spend thousands, get a 35+ year carpenter’s opinion first.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#f8fafc;">
+      <div class="container">
+        <h2 class="section-title">Ready to get answers?</h2>
+        <p class="section-copy">Pay first, then send your photos and details. This page is built to be simple so people can take action fast.</p>
+        <div class="card" style="text-align:center; max-width:760px; margin:0 auto;">
+          <h3>Bob Wise Builder</h3>
+          <p><strong>Cash App:</strong> $saylorfred</p>
+          <p><strong>Email:</strong> fredsaylor459@gmail.com</p>
+          <p><strong>Phone:</strong> 830-265-8430</p>
+          <p><a class="btn btn-primary" href="https://cash.app/$saylorfred">Pay Now and Send Your Project</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Bob Wise Builder</strong> · Trusted construction guidance before you hire or pay.</p>
+      <p>Questions? Email <a href="mailto:fredsaylor459@gmail.com">fredsaylor459@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
